@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main title -->
+        <h1>My Daily Tasks</h1>
+        
+        <!-- Task counter -->
+        <div id="taskCounter" class="task-counter">
+            <span id="counterText">0 / 0 tasks completed</span>
+        </div>
+        
+        <!-- Filter buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        
+        <!-- Input section for adding new tasks -->
+        <div class="input-section">
+            <input 
+                type="text" 
+                id="taskInput" 
+                class="task-input" 
+                placeholder="Enter a new task..."
+                autocomplete="off"
+            >
+            <select id="prioritySelect" class="priority-select">
+                <option value="low">Low 🟢</option>
+                <option value="medium" selected>Medium 🟡</option>
+                <option value="high">High 🔴</option>
+            </select>
+            <button id="addBtn" class="add-btn">Add Task</button>
+        </div>
+        
+        <!-- Task list container -->
+        <div id="emptyState" class="empty-state">
+            <p class="empty-state-text">No tasks for today 🎉</p>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+        
+        <!-- Modal for adding subtasks -->
+        <div id="subtaskModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add Subtasks to: <span id="modalTaskName"></span></h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="subtask-input-section">
+                        <input 
+                            type="text" 
+                            id="subtaskInput" 
+                            class="subtask-input" 
+                            placeholder="Enter a subtask..."
+                            autocomplete="off"
+                        >
+                        <button id="addSubtaskBtn" class="add-subtask-btn">Add Subtask</button>
+                    </div>
+                    <div id="currentSubtaskPath" class="subtask-path"></div>
+                    <ul id="subtaskListModal" class="subtask-list-modal"></ul>
+                    <div id="backButtonContainer" class="back-button-container"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="closeModalBtn" class="close-modal-btn">Done</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Celebration Modal -->
+        <div id="celebrationModal" class="celebration-modal">
+            <div class="celebration-content">
+                <div class="confetti-container"></div>
+                <h1 class="celebration-title">🎉 All Tasks Complete! 🎉</h1>
+                <p class="celebration-message">Congratulations! You've completed all your work!</p>
+                <div class="celebration-rewards">
+                    <div class="reward-item">⭐ +100 XP</div>
+                    <div class="reward-item">🏆 Achievement Unlocked</div>
+                    <div class="reward-item">✨ Perfect Score!</div>
+                </div>
+                <button id="celebrationCloseBtn" class="celebration-close-btn">Ready for Next Day 🚀</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
